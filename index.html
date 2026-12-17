@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviewer Desk Pro | Annotation Quality Workspace</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#182230;--muted:#667085;--line:#e4e8ef;--nav:#17243a;--accent:#315ee8;--soft:#eef2ff;--red:#b42318;--redbg:#fef3f2;--amber:#a15c07;--amberbg:#fff7e8;--green:#067647;--greenbg:#ecfdf3;--shadow:0 8px 28px rgba(20,35,60,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{background:var(--nav);color:#e8edf7;padding:24px 16px;position:sticky;top:0;height:100vh}.brand{font-size:18px;font-weight:800;letter-spacing:.2px;padding:4px 10px 24px}.brand small{display:block;color:#aab6ca;font-size:11px;font-weight:500;margin-top:3px}.nav-label{color:#8998b2;text-transform:uppercase;font-size:10px;letter-spacing:1.3px;padding:14px 10px 7px}.nav button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:transparent;color:#d8e0ed;text-align:left;padding:11px 12px;border-radius:9px;margin:2px 0}.nav button.active,.nav button:hover{background:#293b5a;color:white}.nav .ico{width:18px;text-align:center}.side-note{position:absolute;bottom:20px;left:22px;right:22px;color:#aab6ca;font-size:11px;border-top:1px solid #34435d;padding-top:14px}
+main{min-width:0;padding:30px 34px 60px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}.top h1{font-size:28px;line-height:1.2;margin:5px 0 6px;letter-spacing:-.7px}.sub{color:var(--muted);margin:0}.date{color:var(--muted);font-size:12px;text-align:right}.view{display:none}.view.active{display:block}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}.stat-label{color:var(--muted);font-size:12px}.stat-num{font-size:27px;font-weight:800;letter-spacing:-.6px;margin:4px 0}.stat-foot{font-size:11px;color:var(--muted)}.layout2{grid-template-columns:1.3fr .9fr}.section-title{font-size:16px;font-weight:800;margin:0 0 4px}.section-desc{color:var(--muted);font-size:12px;margin:0 0 14px}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 12px;font-weight:650}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.dark{background:var(--nav);border-color:var(--nav);color:#fff}.btn.small{padding:6px 9px;font-size:12px}.btn:hover{filter:brightness(.97)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{display:inline-flex;align-items:center;border-radius:99px;padding:3px 8px;font-size:10px;font-weight:800;white-space:nowrap}.critical{color:var(--red);background:var(--redbg)}.major{color:var(--amber);background:var(--amberbg)}.minor{color:#475467;background:#f2f4f7}.none{color:var(--green);background:var(--greenbg)}.blue{color:var(--accent);background:var(--soft)}
+input,select,textarea{border:1px solid #d6dce6;border-radius:8px;padding:9px 11px;background:white;color:var(--ink);width:100%;outline:none}input:focus,select:focus,textarea:focus{border-color:#829af0;box-shadow:0 0 0 3px #e8edff}label{display:block;font-size:12px;font-weight:700;margin:0 0 5px}.field{margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.rule-list{display:grid;gap:10px}.rule{border:1px solid var(--line);border-radius:11px;padding:13px;background:#fff}.rule h3{font-size:13px;margin:0 0 5px}.rule p{font-size:12px;color:#475467;margin:4px 0}.rule .fix{color:#182230}.rule-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}.tag{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f2f4f7;padding:3px 6px;border-radius:5px;font-size:11px}.toolbar{display:flex;gap:10px;margin-bottom:14px}.toolbar input{flex:1}.checkline{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f0f2f5;font-size:13px}.checkline:last-child{border:0}.checkline input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--accent)}.progress{height:8px;background:#edf0f5;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}.muted{color:var(--muted)}.result{border-radius:10px;padding:12px;margin-top:12px}.result.good{background:var(--greenbg);color:var(--green)}.result.warn{background:var(--amberbg);color:var(--amber)}.result.bad{background:var(--redbg);color:var(--red)}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);background:#fafbfc}td strong{font-size:12px}.empty{text-align:center;padding:25px;color:var(--muted)}.tag-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tag-card{border:1px solid var(--line);border-radius:10px;padding:12px}.tag-card strong{display:block;margin-bottom:5px}.tag-card p{margin:0;color:var(--muted);font-size:12px}.notice{padding:12px 14px;border-radius:10px;background:#fff8e8;border:1px solid #f4dfb2;color:#7a4a00;font-size:12px;margin:12px 0}.feedback-preview{white-space:pre-wrap;background:#f8f9fc;border:1px solid var(--line);padding:14px;border-radius:9px;font-size:12px}.hide{display:none!important}.rule:hover,.tag-card:hover{border-color:#b8c6f7;box-shadow:0 4px 14px rgba(49,94,232,.07)}.card h3{font-size:14px}.nav button:focus-visible,.btn:focus-visible{outline:3px solid #9db0ff;outline-offset:2px}
+@media(max-width:950px){.shell{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:14px}.brand{padding:4px 8px 12px}.nav{display:flex;overflow:auto;gap:4px}.nav-label,.side-note{display:none}.nav button{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}main{padding:22px 16px}.layout2{grid-template-columns:1fr}}
+@media(max-width:600px){.top{display:block}.date{text-align:left;margin-top:10px}.two,.three,.tag-grid{grid-template-columns:1fr}.stats{gap:9px}.card{padding:14px}.top h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand">Reviewer Desk Pro <small>Annotation Quality Workspace</small></div>
+  <div class="nav-label">Workspace</div>
+  <nav class="nav">
+    <button class="active" data-view="dashboard"><span class="ico">▦</span>Overview</button>
+    <button data-view="lookup"><span class="ico">⌕</span>Rule finder</button>
+    <button data-view="tags"><span class="ico">⚑</span>Issue tags</button>
+    <button data-view="checklist"><span class="ico">☑</span>Review checklist</button>
+    <button data-view="quality"><span class="ico">◷</span>Quality calculator</button>
+    <button data-view="feedback"><span class="ico">✎</span>Feedback builder</button>
+    <button data-view="log"><span class="ico">▤</span>Review log</button>
+    <button data-view="analytics"><span class="ico">▥</span>Annotator analytics</button>
+  </nav>
+  <div class="side-note">Built from your supplied reviewer guidelines.<br>Use the original rule code and severity.</div>
+</aside>
+<main>
+  <header class="top">
+    <div><div class="eyebrow">Daily review workspace</div><h1 id="pageTitle">Good afternoon, Reviewer</h1><p class="sub" id="pageSub">Your quick reference for consistent annotation quality reviews.</p></div>
+    <div class="date" id="today"></div>
+  </header>
+
+  <section class="view active" id="dashboard">
+    <div class="grid stats">
+      <div class="card"><div class="stat-label">Rule codes</div><div class="stat-num" id="dashRuleCount">16</div><div class="stat-foot">Across 5 modules</div></div>
+      <div class="card"><div class="stat-label">Issue tags</div><div class="stat-num" id="dashTagCount">5</div><div class="stat-foot">For unclear or difficult cases</div></div>
+      <div class="card"><div class="stat-label">Clean tote standard</div><div class="stat-num" id="dashLogged">0</div><div class="stat-foot">Findings saved in this browser</div></div>
+      <div class="card"><div class="stat-label">Production threshold</div><div class="stat-num" id="dashCritical">0</div><div class="stat-foot">Critical findings in saved log</div></div>
+    </div>
+    <div class="grid layout2">
+      <div class="card">
+        <h2 class="section-title">Start a review</h2><p class="section-desc">Follow the same sequence for every task.</p>
+        <div id="dashSteps"></div>
+        <button class="btn primary" onclick="go('checklist')">Open review checklist →</button>
+      </div>
+      <div class="card">
+        <h2 class="section-title">Quick rule lookup</h2><p class="section-desc">Search by code or mistake description.</p>
+        <div class="field"><input id="dashSearch" placeholder="e.g. background spill, missing object mask" oninput="quickSearch(this.value)"></div>
+        <div id="dashResults"><p class="muted">Try searching for a mistake you found.</p></div>
+        <button class="btn" onclick="go('lookup')">Open full rule finder</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="between"><div><h2 class="section-title">Reviewer reminders</h2><p class="section-desc">Keep these principles consistent.</p></div><span class="pill blue">Important</span></div>
+      <div class="three">
+        <div><strong>One tote = one mask</strong><p class="muted">Never combine two totes or duplicate a tote mask.</p></div>
+        <div><strong>Trace visible edges only</strong><p class="muted">Do not invent hidden boundaries or include background.</p></div>
+        <div><strong>When unclear, tag it</strong><p class="muted">Do not guess when the guideline does not settle a case.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="lookup">
+    <div class="card">
+      <div class="between"><div><h2 class="section-title">Rule finder</h2><p class="section-desc">Search a rule code, module, severity or plain-language mistake.</p></div><span class="pill blue">16 rules</span></div>
+      <div class="toolbar"><input id="ruleSearch" placeholder="Search: EDGE-03, background spill, missing tote..." oninput="renderRules()"><select id="severityFilter" style="max-width:180px" onchange="renderRules()"><option value="">All severities</option><option>Critical</option><option>Major</option><option>Minor</option></select></div>
+      <div id="ruleResults" class="rule-list"></div>
+      <div class="notice"><strong>Code update:</strong> EDGE-04 is now part of EDGE-03. Do not report EDGE-04 as a separate rule.</div>
+    </div>
+  </section>
+
+  <section class="view" id="tags">
+    <div class="card">
+      <h2 class="section-title">Issue tag finder</h2><p class="section-desc">Choose the situation you see. Use the tag that matches it.</p>
+      <div class="tag-grid" id="tagCards"></div>
+      <div class="notice"><strong>FLAG instruction:</strong> If you are unsure or the rules do not cover the situation, do not guess. Add the appropriate issue tag and leave it until clarification comes back. Issue tags are not scored.</div>
+      <h3>Pending client confirmation</h3>
+      <ul class="muted"><li>Edges outside the frame or hidden.</li><li>A base that looks unusually thick.</li><li>Dark areas that might be shadow or tote.</li></ul>
+      <p class="muted">Until confirmed: mask only what is visible and use <strong>Unseen edges</strong> or <strong>Unsure</strong> when appropriate.</p>
+    </div>
+  </section>
+
+  <section class="view" id="checklist">
+    <div class="card">
+      <div class="between"><div><h2 class="section-title">Daily task review checklist</h2><p class="section-desc">Tick each item after checking it in the annotation task.</p></div><button class="btn small" onclick="resetChecklist()">Reset</button></div>
+      <div class="between" style="margin:12px 0 7px"><strong id="checkProgressText">0 of 16 completed</strong><span class="muted" id="checkPercent">0%</span></div>
+      <div class="progress"><span id="checkProgress"></span></div>
+      <div id="checkItems" style="margin-top:12px"></div>
+      <div class="row" style="margin-top:14px"><button class="btn primary" onclick="copyChecklist()">Copy checklist status</button><span class="muted" id="checkMessage"></span></div>
+    </div>
+  </section>
+
+  <section class="view" id="quality">
+    <div class="grid layout2">
+      <div class="card">
+        <h2 class="section-title">Quality calculator</h2><p class="section-desc">Calculate clean-tote quality for the review window.</p>
+        <div class="two">
+          <div class="field"><label for="reviewed">Reviewed totes</label><input type="number" min="0" id="reviewed" placeholder="e.g. 100" oninput="calcQuality()"></div>
+          <div class="field"><label for="clean">Clean totes</label><input type="number" min="0" id="clean" placeholder="e.g. 92" oninput="calcQuality()"></div>
+        </div>
+        <div class="field"><label for="criticalCount">Critical errors in last 10 reviewed tasks</label><input type="number" min="0" id="criticalCount" value="0" oninput="calcQuality()"></div>
+        <div id="qualityResult" class="result warn">Enter reviewed totes and clean totes to calculate quality.</div>
+        <p class="muted" style="font-size:11px">Formula: clean totes ÷ reviewed totes × 100. The guidelines describe the rating window as the last 10 reviewed tasks. Ensure the counts you enter use the appropriate tote-level denominator.</p>
+      </div>
+      <div class="card">
+        <h2 class="section-title">Quality standards</h2>
+        <div class="rule"><strong>Production ready</strong> <span class="pill none">≥95%</span><p>At least 95% and zero Critical errors.</p></div>
+        <div class="rule"><strong>Developing</strong> <span class="pill major">85% to below 95%</span><p>Quality needs improvement.</p></div>
+        <div class="rule"><strong>Not yet</strong> <span class="pill critical">Below 85%</span><p>Or any Critical error.</p></div>
+        <h3 style="margin-top:16px">Review action</h3>
+        <ul class="muted"><li>Any Critical or rating below 95% → full review.</li><li>Second Critical within 10 tasks → training.</li><li>Rating below 85% → training.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="feedback">
+    <div class="card">
+      <h2 class="section-title">Reviewer feedback builder</h2><p class="section-desc">Create consistent, specific feedback for an annotator.</p>
+      <div class="two">
+        <div class="field"><label for="fbCode">Rule code</label><select id="fbCode" onchange="fillFeedback()"></select></div>
+        <div class="field"><label for="fbSeverity">Severity (predefined)</label><input id="fbSeverity" readonly></div>
+      </div>
+      <div class="field"><label for="fbObservation">Observation – what did you find?</label><textarea id="fbObservation" rows="3" placeholder="Describe the exact mistake you observed."></textarea></div>
+      <div class="field"><label for="fbCorrection">Required correction</label><textarea id="fbCorrection" rows="3"></textarea></div>
+      <div class="field"><label for="fbExtra">Task / frame reference (optional)</label><input id="fbExtra" placeholder="e.g. Task ID, frame number, tote location"></div>
+      <div class="row"><button class="btn primary" onclick="makeFeedback()">Generate feedback</button><button class="btn" onclick="copyFeedback()">Copy feedback</button></div>
+      <div class="feedback-preview" id="feedbackPreview" style="margin-top:14px">Your feedback preview will appear here.</div>
+    </div>
+  </section>
+
+  <section class="view" id="log">
+    <div class="card">
+      <div class="between"><div><h2 class="section-title">Daily review log</h2><p class="section-desc">Save findings in this browser. Data stays on this device unless you export it.</p></div><div class="row"><button class="btn small" onclick="exportLog()">Export CSV</button><button class="btn small" onclick="exportBackup()">Backup JSON</button><button class="btn small" onclick="document.getElementById('restoreFile').click()">Restore backup</button><button class="btn small" onclick="clearLog()">Clear log</button><input id="restoreFile" type="file" accept="application/json" class="hide" onchange="restoreBackup(event)"></div></div>
+      <div class="two">
+        <div class="field"><label for="logTask">Task ID / reference</label><input id="logTask" placeholder="Enter task ID"></div>
+        <div class="field"><label for="logAnnotator">Annotator ID</label><input id="logAnnotator" placeholder="Enter annotator ID"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="logCode">Rule code / issue tag</label><select id="logCode"></select></div>
+        <div class="field"><label for="logStatus">Review outcome</label><select id="logStatus"><option>Correction required</option><option>Issue tag / clarification</option><option>No issue found</option></select></div>
+      </div>
+      <div class="field"><label for="logNote">Observation / notes</label><textarea id="logNote" rows="2" placeholder="Briefly describe the finding and correction."></textarea></div>
+      <button class="btn primary" onclick="addLog()">Save review entry</button>
+      <div id="logMessage" class="muted" style="font-size:12px;margin-top:8px"></div>
+      <div class="toolbar" style="margin-top:14px"><input id="logSearch" placeholder="Filter by task, annotator, code or note..." oninput="renderLog()"><select id="logSeverityFilter" style="max-width:170px" onchange="renderLog()"><option value="">All severities</option><option>Critical</option><option>Major</option><option>Minor</option><option>Issue tag</option></select></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Task</th><th>Annotator</th><th>Code / tag</th><th>Severity</th><th>Outcome</th><th>Notes</th></tr></thead><tbody id="logRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="view" id="analytics">
+    <div class="card">
+      <div class="between"><div><h2 class="section-title">Annotator analytics</h2><p class="section-desc">Summaries are calculated from findings you save in the Review Log.</p></div><button class="btn small" onclick="exportAnnotatorReport()">Export annotator CSV</button></div>
+      <div class="notice"><strong>How to read this:</strong> These are recorded finding counts, not an official annotator quality score. To calculate the guideline quality rating, enter reviewed totes and clean totes in Quality Calculator.</div>
+      <div class="grid stats" style="margin-top:14px">
+        <div class="card"><div class="stat-label">Annotators recorded</div><div class="stat-num" id="anPeople">0</div></div>
+        <div class="card"><div class="stat-label">Tasks referenced</div><div class="stat-num" id="anTasks">0</div></div>
+        <div class="card"><div class="stat-label">Critical findings</div><div class="stat-num" id="anCritical">0</div></div>
+        <div class="card"><div class="stat-label">Major findings</div><div class="stat-num" id="anMajor">0</div></div>
+      </div>
+      <h3>Findings by annotator</h3><div class="table-wrap"><table><thead><tr><th>Annotator</th><th>Findings</th><th>Critical</th><th>Major</th><th>Minor</th><th>Issue tags</th><th>Tasks referenced</th></tr></thead><tbody id="annotatorRows"></tbody></table></div>
+      <h3 style="margin-top:20px">Most frequent findings</h3><div id="topFindings" class="rule-list"></div>
+    </div>
+  </section>
+</main>
+</div>
+<script>
+const rules=[
+["TOTE-01","Module 1 · Tote masks and classes","One mask per tote","One mask covers two totes, or one tote has two masks.","Split the mask so each tote has exactly one, or delete the duplicate.","Critical"],
+["TOTE-02","Module 1 · Tote masks and classes","Correct tote class","Class is missing, or the wrong class is selected.","Run the three checks (height, walls, holder and hole) and set the right class.","Critical"],
+["TOTE-03","Module 1 · Tote masks and classes","Unclear tote class","The class remains unclear after the three checks, but no issue tag is added.","Pick the best match and add the unclear tote class issue tag to that tote.","Major"],
+["MASK-01","Module 1 · Tote masks and classes","Outer edge only","Inner rim, inside corners or floor edges are traced by hand.","Remove the inner points and keep only the outer edge. The tool fills the inside automatically.","Minor"],
+["EDGE-01","Module 2 · Tight edges","Follow visible outer edge","Mask edge drifts away from the tote edge.","Move the points onto the tote’s visible edge.","Major"],
+["EDGE-02","Module 2 · Tight edges","Include bottom and sides","Mask stops above the bottom of the tote.","Take the mask down to where the foot meets the surface.","Major"],
+["EDGE-03","Module 2 · Tight edges","No background spill or cut-in","Mask covers background beyond the tote, or cuts inside it and leaves part of the tote out. EDGE-04 is included here.","Move points onto the tote’s edge: in where the mask spills, out where it cuts.","Major"],
+["EDGE-05","Module 2 · Tight edges","Follow every step and ridge","Edge is drawn straight across a rim lip, belt, ribbed band or foot.","Add points so the edge steps in and out with the tote.","Major"],
+["EDGE-06","Module 2 · Tight edges","Smooth edge at normal zoom","Jagged or misplaced section of the edge.","Smooth that section; leave the good points alone.","Minor"],
+["PRE-01","Module 3 · Pre-labels","Keep usable pre-labels","Good pre-label is redrawn, or a bad one is patched for longer than a redraw would take.","Keep good pre-labels; redraw only badly wrong ones.","Minor"],
+["PRE-02","Module 3 · Pre-labels","Delete non-tote masks","A mask is left on something that is not a tote.","Delete that mask.","Critical"],
+["PRE-03","Module 3 · Pre-labels","Add missed totes","A visible tote has no mask.","Draw a mask for it and set its class.","Critical"],
+["STACK-01","Module 4 · Stacked totes","Separate stacked or touching totes","Masks overlap or leave a gap where totes touch.","Use Subtract polygon (Shift+S) so the masks meet exactly.","Major"],
+["OBJ-01","Module 5 · Objects in totes","Mask every visible object","An object in a tote has no object_in_tote mask, or the mask does not follow it.","Add an object_in_tote mask that follows the object’s edge.","Major"],
+["OBJ-02","Module 5 · Objects in totes","No keypoints","Keypoints are added.","Delete the keypoints.","Minor"],
+["OBJ-03","Module 5 · Objects in totes","Do not label tote as object","The tote is masked as object_in_tote.","Delete the object mask on the tote.","Major"]
+];
+const tags=[
+["unclear tote class","The three class checks (height, walls, holder and hole) still do not settle the class.","Pick the best matching class and add this tag. Related rule: TOTE-03."],
+["Blurred tote","The tote is too blurry to annotate clearly.","Add this tag. Do not pretend the unclear boundary is precise."],
+["Background tote","The tote is faint or far in the background.","Add this tag so image-quality issues can be counted."],
+["Unseen edges","The tote edge is hidden, in shadow, obstructed or outside the frame.","Mask only what is visible and add this tag."],
+["Unsure","Something is unclear and no rule covers the situation.","Do not guess. Add this tag and seek clarification."]
+];
+const checklist=[
+"Every visible tote has exactly one mask.",
+"Every tote has the correct class (height, walls, holder and hole checked).",
+"Unclear classes have the unclear tote class tag.",
+"Only the outer tote edge is drawn; no inner rim or floor tracing.",
+"Mask follows the visible tote edge all the way around.",
+"Bottom and sides extend to where the foot meets the surface.",
+"No background spill and no tote area cut out (EDGE-03).",
+"Rim lip, belt, ribbed band and foot steps are followed.",
+"Edges are smooth at normal zoom; good points are left alone.",
+"Usable pre-labels are kept; badly wrong ones are redrawn when faster.",
+"Masks on non-tote objects are deleted.",
+"Every visible tote has a mask and class.",
+"Touching or stacked totes have separate masks with no gaps or overlap.",
+"Every visible object in a tote has its own object_in_tote mask.",
+"No keypoints are present.",
+"Tote itself is not labelled as object_in_tote; unclear image cases are tagged."
+];
+const titles={dashboard:["Good afternoon, Reviewer","Your quick reference for consistent annotation quality reviews."],lookup:["Rule finder","Find the exact rule code, severity and correction for a mistake."],tags:["Issue tags","Choose the right tag instead of guessing."],checklist:["Daily review checklist","Work through every check before completing a task."],quality:["Quality calculator","Check clean-tote quality and reviewer action thresholds."],feedback:["Feedback builder","Generate clear and consistent reviewer feedback."],log:["Daily review log","Keep a local record of review findings and corrections."],analytics:["Annotator analytics","Understand recorded review findings by annotator and rule."]};
+function sevClass(s){return s==="Critical"?"critical":s==="Major"?"major":s==="Minor"?"minor":"none"}
+function go(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));document.getElementById("pageTitle").textContent=titles[id][0];document.getElementById("pageSub").textContent=titles[id][1];if(id==="log")renderLog();if(id==="analytics")renderAnalytics();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));
+document.getElementById("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+const steps=["Check tote masks and classes","Inspect tight edges","Review pre-labels","Check stacked totes","Check objects in totes","Verify issue tags","Record feedback and outcome"];
+document.getElementById("dashSteps").innerHTML=steps.map((s,i)=>`<div class="checkline"><span class="pill blue">${i+1}</span><span>${s}</span></div>`).join("");
+function ruleHTML(r){return `<article class="rule"><div class="between"><h3><span class="tag">${r[0]}</span> ${r[2]}</h3><span class="pill ${sevClass(r[5])}">${r[5]}</span></div><p><strong>Identify:</strong> ${r[3]}</p><p class="fix"><strong>Fix:</strong> ${r[4]}</p><div class="rule-meta"><span class="muted">${r[1]}</span></div></article>`}
+function renderRules(){let q=(document.getElementById("ruleSearch")?.value||"").toLowerCase(),s=document.getElementById("severityFilter")?.value||"";let arr=rules.filter(r=>(!s||r[5]===s)&&r.join(" ").toLowerCase().includes(q));document.getElementById("ruleResults").innerHTML=arr.length?arr.map(ruleHTML).join(""):'<div class="empty">No matching rule found. If the situation is not covered, consider the Unsure tag.</div>'}
+function quickSearch(q){let arr=rules.filter(r=>r.join(" ").toLowerCase().includes(q.toLowerCase())).slice(0,3);document.getElementById("dashResults").innerHTML=q?(arr.length?arr.map(r=>`<div class="rule"><strong><span class="tag">${r[0]}</span> ${r[2]}</strong><p>${r[4]}</p><span class="pill ${sevClass(r[5])}">${r[5]}</span></div>`).join(""):'<p class="muted">No exact rule found. Check the issue tags or use Unsure if no rule applies.</p>'):'<p class="muted">Try searching for a mistake you found.</p>'}
+function renderTags(){document.getElementById("tagCards").innerHTML=tags.map((t,i)=>`<div class="tag-card"><strong>${i+1}. ${t[0]}</strong><p><b>Use when:</b> ${t[1]}</p><p style="margin-top:7px"><b>Action:</b> ${t[2]}</p></div>`).join("")}
+function renderChecklist(){let saved=[];try{saved=JSON.parse(localStorage.getItem("reviewerDeskChecklist")||"[]")}catch(e){}document.getElementById("checkItems").innerHTML=checklist.map((x,i)=>`<label class="checkline" style="font-weight:500"><input type="checkbox" class="taskcheck" data-i="${i}" ${saved.includes(i)?"checked":""} onchange="updateProgress()"><span>${x}</span></label>`).join("");updateProgress()}
+function updateProgress(){let boxes=[...document.querySelectorAll(".taskcheck")],n=boxes.filter(b=>b.checked).length,p=Math.round(n/boxes.length*100);localStorage.setItem("reviewerDeskChecklist",JSON.stringify(boxes.filter(b=>b.checked).map(b=>Number(b.dataset.i))));document.getElementById("checkProgressText").textContent=`${n} of ${boxes.length} completed`;document.getElementById("checkPercent").textContent=p+"%";document.getElementById("checkProgress").style.width=p+"%"}
+function resetChecklist(){document.querySelectorAll(".taskcheck").forEach(b=>b.checked=false);localStorage.removeItem("reviewerDeskChecklist");updateProgress();document.getElementById("checkMessage").textContent="Checklist reset."}
+function copyChecklist(){let boxes=[...document.querySelectorAll(".taskcheck")];let t="Daily reviewer checklist\n"+checklist.map((x,i)=>(boxes[i].checked?"[x] ":"[ ] ")+x).join("\n");navigator.clipboard?.writeText(t).then(()=>document.getElementById("checkMessage").textContent="Checklist copied.").catch(()=>document.getElementById("checkMessage").textContent="Copy unavailable in this browser.")}
+function calcQuality(){let total=Number(document.getElementById("reviewed").value),clean=Number(document.getElementById("clean").value),crit=Number(document.getElementById("criticalCount").value)||0,out=document.getElementById("qualityResult");if(!total||total<0||clean<0||clean>total){out.className="result warn";out.textContent="Enter valid counts. Clean totes cannot exceed reviewed totes.";return}let pct=clean/total*100,level=pct<85||crit>0?"Not yet":pct<95?"Developing":"Production ready",action=(pct<85||crit>0)?"Training is triggered if quality is below 85%, or a second Critical occurs within 10 tasks. Any Critical or quality below 95% means full review.":pct<95?"Return to full review because quality is below 95%.":"Meets the production quality threshold, provided there are zero Critical errors.";out.className="result "+(level==="Production ready"?"good":level==="Developing"?"warn":"bad");out.innerHTML=`<strong>${pct.toFixed(1)}% · ${level}</strong><br>${clean} clean of ${total} reviewed totes.<br><span style="font-size:12px">${action}</span>`}
+function fillFeedback(){let r=rules.find(x=>x[0]===document.getElementById("fbCode").value);if(!r)return;document.getElementById("fbSeverity").value=r[5];document.getElementById("fbCorrection").value=r[4];document.getElementById("fbObservation").value=""}
+function makeFeedback(){let code=document.getElementById("fbCode").value,r=rules.find(x=>x[0]===code),obs=document.getElementById("fbObservation").value.trim(),fix=document.getElementById("fbCorrection").value.trim(),extra=document.getElementById("fbExtra").value.trim();document.getElementById("feedbackPreview").textContent=`Rule Code: ${code}\nSeverity: ${r[5]}\n${extra?"Task / Frame: "+extra+"\n":""}Observation: ${obs||r[3]}\nRequired Correction: ${fix||r[4]}`}
+function copyFeedback(){let t=document.getElementById("feedbackPreview").textContent;navigator.clipboard?.writeText(t).then(()=>alert("Feedback copied.")).catch(()=>alert("Copy unavailable. Select the preview text and copy it."))}
+function initSelects(){document.getElementById("fbCode").innerHTML=rules.map(r=>`<option value="${r[0]}">${r[0]} – ${r[2]}</option>`).join("");document.getElementById("logCode").innerHTML=[...rules.map(r=>`<option>${r[0]}</option>`),...tags.map(t=>`<option>${t[0]}</option>`)].join("");fillFeedback()}
+function getLog(){try{return JSON.parse(localStorage.getItem("reviewerDeskLog")||"[]")}catch(e){return []}}
+function saveLog(a){localStorage.setItem("reviewerDeskLog",JSON.stringify(a))}
+function severityFor(code){let r=rules.find(x=>x[0]===code);return r?r[5]:"Issue tag"}
+function addLog(){let task=document.getElementById("logTask").value.trim(),annotator=document.getElementById("logAnnotator").value.trim(),code=document.getElementById("logCode").value,status=document.getElementById("logStatus").value,note=document.getElementById("logNote").value.trim();if(!task){document.getElementById("logMessage").textContent="Please enter a task reference.";return}let a=getLog();a.unshift({date:new Date().toISOString(),displayDate:new Date().toLocaleString(),task,annotator,code,severity:severityFor(code),status,note});saveLog(a);document.getElementById("logNote").value="";document.getElementById("logMessage").textContent="Review entry saved in this browser.";renderLog();refreshDashboard();renderAnalytics()}
+function renderLog(){let a=getLog(),q=(document.getElementById("logSearch")?.value||"").toLowerCase(),sf=document.getElementById("logSeverityFilter")?.value||"";a=a.filter(x=>(!sf||(x.severity||severityFor(x.code))===sf)&&[x.task,x.annotator,x.code,x.status,x.note].join(" ").toLowerCase().includes(q));document.getElementById("logRows").innerHTML=a.length?a.map(x=>`<tr><td>${esc(x.displayDate||x.date)}</td><td>${esc(x.task)}</td><td>${esc(x.annotator||"—")}</td><td><span class="tag">${esc(x.code)}</span></td><td><span class="pill ${sevClass(x.severity||severityFor(x.code))}">${esc(x.severity||severityFor(x.code))}</span></td><td>${esc(x.status)}</td><td>${esc(x.note||"—")}</td></tr>`).join(""):'<tr><td colspan="7" class="empty">No matching review entries.</td></tr>'}
+function refreshDashboard(){let a=getLog();document.getElementById("dashLogged").textContent=a.length;document.getElementById("dashCritical").textContent=a.filter(x=>(x.severity||severityFor(x.code))==="Critical").length}
+function renderAnalytics(){let a=getLog(),people={};a.forEach(x=>{let n=x.annotator||"Not specified";if(!people[n])people[n]={name:n,total:0,Critical:0,Major:0,Minor:0,"Issue tag":0,tasks:new Set()};let p=people[n],s=x.severity||severityFor(x.code);p.total++;p[s]=(p[s]||0)+1;p.tasks.add(x.task)});let ps=Object.values(people).sort((x,y)=>y.total-x.total);document.getElementById("anPeople").textContent=ps.filter(p=>p.name!=="Not specified").length;document.getElementById("anTasks").textContent=new Set(a.map(x=>x.task)).size;document.getElementById("anCritical").textContent=a.filter(x=>(x.severity||severityFor(x.code))==="Critical").length;document.getElementById("anMajor").textContent=a.filter(x=>(x.severity||severityFor(x.code))==="Major").length;document.getElementById("annotatorRows").innerHTML=ps.length?ps.map(p=>`<tr><td><strong>${esc(p.name)}</strong></td><td>${p.total}</td><td>${p.Critical}</td><td>${p.Major}</td><td>${p.Minor}</td><td>${p["Issue tag"]}</td><td>${p.tasks.size}</td></tr>`).join(""):'<tr><td colspan="7" class="empty">Save review findings to see annotator summaries.</td></tr>';let counts={};a.forEach(x=>counts[x.code]=(counts[x.code]||0)+1);let top=Object.entries(counts).sort((x,y)=>y[1]-x[1]).slice(0,5);document.getElementById("topFindings").innerHTML=top.length?top.map(([c,n])=>`<div class="rule"><div class="between"><strong><span class="tag">${esc(c)}</span></strong><span class="pill blue">${n} finding(s)</span></div></div>`).join(""):'<p class="muted">No findings recorded yet.</p>'}
+function exportBackup(){let data={app:"Reviewer Desk Pro",version:2,exportedAt:new Date().toISOString(),entries:getLog()};downloadFile(JSON.stringify(data,null,2),"reviewer-desk-backup.json","application/json")}
+function restoreBackup(ev){let f=ev.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d.entries))throw Error("Invalid backup format");let existing=getLog();saveLog([...d.entries,...existing]);renderLog();refreshDashboard();renderAnalytics();document.getElementById("logMessage").textContent=`Restored ${d.entries.length} backup entr(y/ies).`}catch(e){alert("Could not restore this backup: "+e.message)}};reader.readAsText(f);ev.target.value=""}
+function downloadFile(content,name,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download=name;link.click();URL.revokeObjectURL(url)}
+function exportAnnotatorReport(){let a=getLog(),people={};a.forEach(x=>{let n=x.annotator||"Not specified";if(!people[n])people[n]={annotator:n,findings:0,Critical:0,Major:0,Minor:0,"Issue tags":0,"Tasks referenced":new Set()};let p=people[n],s=x.severity||severityFor(x.code);p.findings++;if(s==="Issue tag")p["Issue tags"]++;else p[s]++;p["Tasks referenced"].add(x.task)});let rows=[["Annotator","Findings","Critical","Major","Minor","Issue tags","Tasks referenced"],...Object.values(people).map(p=>[p.annotator,p.findings,p.Critical,p.Major,p.Minor,p["Issue tags"],p["Tasks referenced"].size])];let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");downloadFile(csv,"annotator-review-summary.csv","text/csv;charset=utf-8")}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function exportLog(){let a=getLog();if(!a.length){alert("There are no review entries to export.");return}let rows=[["Date","Task","Annotator","Code / tag","Severity","Outcome","Notes"],...a.map(x=>[x.displayDate||x.date,x.task,x.annotator,x.code,x.severity||severityFor(x.code),x.status,x.note])];let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");let blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="reviewer-desk-log.csv";link.click();URL.revokeObjectURL(url)}
+function clearLog(){if(confirm("Delete all saved review entries from this browser?")){saveLog([]);renderLog()}}
+renderRules();renderTags();renderChecklist();initSelects();refreshDashboard();renderAnalytics();
+</script>
+</body>
+</html>
